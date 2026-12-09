@@ -1,18 +1,18 @@
-import React from "react";
-import { Switch, Route, BrowserRouter } from 'react-router-dom';
-import GojoDomain from './components/GojoDomain/GojoDomain';
+import { BrowserRouter, Route, Routes as RouterRoutes } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
+import Home from './Pages/Home';
 
-import Home from "./Pages/Home"
-import Cursos1 from "./Pages/Cursos"
+const GojoDomain = lazy(() => import('./components/GojoDomain/GojoDomain'));
 
-export const Routes = () => {
-    return (
-        <BrowserRouter>
-            <Switch>
-                <Route path="/" exact component={Home} />
-                <Route path="/" exact component={Cursos1} />
-                <Route path="/gojo" element={<GojoDomain />} />
-            </Switch>
-        </BrowserRouter>
-    );
-};
+export function Routes() {
+  return (
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <Suspense fallback={null}>
+        <RouterRoutes>
+          <Route path="/" element={<Home />} />
+          <Route path="/gojo" element={<GojoDomain />} />
+        </RouterRoutes>
+      </Suspense>
+    </BrowserRouter>
+  );
+}

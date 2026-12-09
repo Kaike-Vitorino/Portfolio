@@ -1,3 +1,6 @@
+import gmail from "../../Assets/Images/gmail.png";
+import linkedin from "../../Assets/Images/linkedin.png";
+import github from "../../Assets/Images/github.png";
 import styles from './Contact.module.css'
 
 function Contact(){
@@ -9,15 +12,15 @@ function Contact(){
             </div>
             <ul className={styles.links}>
                 <li className={styles.link}>
-                    <a href="mailto:kaikevoliveira@gmail.com"><img className={styles.linkImg} src={require('../../Assets/Images/gmail.png')} alt="" /></a>
+                    <a href="mailto:kaikevoliveira@gmail.com"><img className={styles.linkImg} src={gmail} alt="" /></a>
                     <h3>kaikevoliveira@gmail.com</h3>
                 </li>
                 <li className={styles.link}>
-                    <a href="https://www.linkedin.com/in/kaike-vitorino-de-oliveira/"><img className={styles.linkImg} src={require('../../Assets/Images/linkedin.png')} alt="" /></a>
+                    <a href="https://www.linkedin.com/in/kaike-vitorino-de-oliveira/"><img className={styles.linkImg} src={linkedin} alt="" /></a>
                     <h3>linkedin.com/in/kaike-vitorino-de-oliveira</h3>
                 </li>
                 <li className={styles.link}>
-                    <a href="https://github.com/Kaike-Vitorino"><img className={styles.linkImg} src={require('../../Assets/Images/github.png')} alt="" /></a>
+                    <a href="https://github.com/Kaike-Vitorino"><img className={styles.linkImg} src={github} alt="" /></a>
                     <h3>github.com/Kaike-Vitorino</h3>
                     
 

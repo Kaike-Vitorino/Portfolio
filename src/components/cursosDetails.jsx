@@ -5,7 +5,7 @@ import {CursosContext} from "../Context/CarrinhoContexto";
 
 export const ProductDetails = (props)=>{
 
-    const {cursos, setData} = useContext(CursosContext);
+    const {cursos} = useContext(CursosContext);
     const id = props.match.params.id;
 
     const Cursos = cursos.find(e => e.id == id) 

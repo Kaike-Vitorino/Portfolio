@@ -1,4 +1,6 @@
-import React, {useState} from "react";
+import marcaCruzada from "../../../Assets/Images/icons/marca-cruzada.png";
+import menuIcon from "../../../Assets/Images/icons/menu-icon.png";
+import {useState} from "react";
 import styles from "./NavBar.module.css"
 import {Link} from "react-router-dom"
 
@@ -13,10 +15,11 @@ function NavBar(){
                 <div className={styles.menu}>
                     <img 
                         className={styles.menuBtn} 
+                        alt={menuOpen ? "Fechar menu" : "Abrir menu"}
                         src={ 
                             menuOpen 
-                              ?  require('../../../Assets/Images/icons/marca-cruzada.png')
-                              :  require('../../../Assets/Images/icons/menu-icon.png')
+                              ?  marcaCruzada
+                              :  menuIcon
                         }
                         onClick={()=>{setMenuOpen(!menuOpen)}}
                     />

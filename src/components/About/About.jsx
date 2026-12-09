@@ -1,4 +1,7 @@
-import React from "react";
+import tech32 from "../../Assets/Images/tech32.png";
+import backend from "../../Assets/Images/backend.png";
+import ai from "../../Assets/Images/ai.png";
+import mainframe from "../../Assets/Images/mainframe.png";
 import styles from "./About.module.css";
 
 function About() {
@@ -7,7 +10,7 @@ function About() {
             <h2 className={styles.title}>Sobre</h2>
             <div className={styles.content}>
                 <img
-                    src={require('../../Assets/Images/tech32.png')}
+                    src={tech32}
                     alt="Ícone de tecnologia"
                     className={styles.aboutImg}
                 />
@@ -21,7 +24,7 @@ function About() {
                                 Experiência no desenvolvimento de APIs RESTful e microsserviços utilizando Go e Rust, com foco em escalabilidade, performance e arquitetura robusta.
                             </p>
                         </div>
-                        <img className={styles.aboutItemImg} src={require('../../Assets/Images/backend.png')} alt="Ícone de Backend" />
+                        <img className={styles.aboutItemImg} src={backend} alt="Ícone de Backend" />
                     </li>
 
                     {/* Inteligência Artificial e Automação */}
@@ -32,7 +35,7 @@ function About() {
                                 Trabalho no desenvolvimento de soluções de automação e integração com IA, utilizando ferramentas e modelos pré-treinados para otimizar processos e sistemas. Foco em inferência local e personalização de modelos.
                             </p>
                         </div>
-                        <img className={styles.aboutItemImg2} src={require('../../Assets/Images/ai.png')} alt="Ícone de IA e Automação" />
+                        <img className={styles.aboutItemImg2} src={ai} alt="Ícone de IA e Automação" />
                     </li>
 
                     {/* Mainframe */}
@@ -43,7 +46,7 @@ function About() {
                                 Especialista em tecnologias de mainframe, incluindo COBOL, VSAM, DB2 e CICS. Experiência em processamento Batch, desenvolvimento e manutenção de sistemas corporativos críticos.
                             </p>
                         </div>
-                        <img className={styles.aboutItemImg} src={require('../../Assets/Images/mainframe.png')} alt="Ícone de Mainframe" />
+                        <img className={styles.aboutItemImg} src={mainframe} alt="Ícone de Mainframe" />
                     </li>
 
                 </ul>

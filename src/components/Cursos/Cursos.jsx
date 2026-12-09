@@ -1,4 +1,3 @@
-import React from "react";
 import NavBar from './Navbar/Navbar'
 import styles from "./Curso.module.css"
 import { useContext } from "react";
@@ -8,7 +7,7 @@ import  {CursosContext} from "../../Context/CarrinhoContexto";
 
 
 function Cursos (){
-  const { cursos, setData } = useContext(CursosContext);
+  const { cursos } = useContext(CursosContext);
     
     return ( 
         <section className={styles.container}>
@@ -19,7 +18,7 @@ function Cursos (){
                     {curso.Artigos.map((article) => (
                         <div key={article.id} className={styles.articleItem} >
                             <Link to={`/artigos/${article.id}`}>
-                                <img src={article.imagem}  />
+                                <img src={article.imagem} alt={article.titulo} />
                                 <h3 >{article.titulo}</h3>
                             </Link>
                         </div>

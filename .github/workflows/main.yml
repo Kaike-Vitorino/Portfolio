@@ -1,36 +1,48 @@
-name: Deploy React App to GitHub Pages
+name: Validate and deploy Portfolio
 
 on:
+  pull_request:
+    branches: [main]
   push:
-    branches:
-      - main # Substitua por 'master' se esse for o branch principal do repositório.
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
-  build-and-deploy:
+  validate:
     runs-on: ubuntu-latest
-
     steps:
-      # 1. Checkout do código
-      - name: Checkout repository
-        uses: actions/checkout@v3
-
-      # 2. Configurar Node.js
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
         with:
-          node-version: '18' # Certifique-se de que esta é a versão correta para o seu projeto
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm audit
+      - run: npm run lint
+      - run: npm run build -- --base=/${{ github.event.repository.name }}/
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: portfolio
+          path: build
+          if-no-files-found: error
 
-      # 3. Instalar dependências
-      - name: Install dependencies
-        run: npm install
-
-      # 4. Gerar o build
-      - name: Build project
-        run: npm run build
-
-      # 5. Deploy para o GitHub Pages
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: portfolio
+          path: build
+      - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./build

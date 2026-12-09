@@ -1,10 +1,10 @@
-import {React, useContext} from "react";
+import { useContext } from "react";
 import  {CursosContext} from "../../Context/CarrinhoContexto";
 import styles from './Project.module.css'
 
 function Projects () {
     
-    const { cursos, setData } = useContext(CursosContext);
+    const { cursos } = useContext(CursosContext);
 
     return (
         <section className={styles.container} id="projects">
@@ -16,7 +16,7 @@ function Projects () {
                 <div key={item.title} className={styles.container2}>
                   <img
                     src={item.imageSrc}
-                    alt={`Image of ${item.title}`}
+                    alt={item.title}
                     className={styles.image}
                   />
                   <h3 className={styles.title}>{item.title}</h3>

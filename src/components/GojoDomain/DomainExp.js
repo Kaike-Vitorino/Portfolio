@@ -1,7 +1,5 @@
 import * as THREE from 'three'
 import { extend } from '@react-three/fiber'
-import guid from 'short-uuid'
-import glsl from 'babel-plugin-glsl/macro'
 
 class WaveMaterial extends THREE.ShaderMaterial {
   constructor() {
@@ -11,7 +9,7 @@ class WaveMaterial extends THREE.ShaderMaterial {
         factor: { value: 0 },
         noiseImg: { value: null }
       },
-      vertexShader: glsl`
+      vertexShader: `
       varying vec2 vUv;
       void main() {
         vec4 modelPosition = modelMatrix * vec4(position, 1.0);
@@ -20,7 +18,7 @@ class WaveMaterial extends THREE.ShaderMaterial {
         gl_Position = projectionPosition;
         vUv = uv;
       }`,
-      fragmentShader: glsl`
+      fragmentShader: `
       uniform float time;
       uniform float factor;
       uniform sampler2D noiseImg;
@@ -254,7 +252,7 @@ void main()
 
 // This is the 🔑 that HMR will renew if this file is edited
 // It works for THREE.ShaderMaterial as well as for drei/shaderMaterial
-WaveMaterial.key = guid.generate()
+WaveMaterial.key = THREE.MathUtils.generateUUID()
 // Make the material available in JSX as <waveMaterial />
 extend({ WaveMaterial })
 

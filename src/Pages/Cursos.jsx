@@ -1,5 +1,4 @@
-import React from "react";
-import { Suspense, lazy } from "react";
+import { lazy } from "react";
 
 const Cursos = lazy(()=> import("../components/Cursos/Cursos"));
 

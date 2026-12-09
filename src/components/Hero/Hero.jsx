@@ -1,4 +1,4 @@
-import React from 'react';
+import kaike1 from "../../Assets/Images/kaike1.jpeg";
 import styles from './Hero.module.css';
 
 function Hero() {
@@ -24,7 +24,7 @@ function Hero() {
 
             {/* Contêiner para controlar fundo e alinhamento da imagem */}
             <div className={styles.imageMy}>
-                <img className={styles.imageMy} src={require('../../Assets/Images/kaike1.jpeg')} alt="Foto de Kaike"/>
+                <img className={styles.imageMy} src={kaike1} alt="Foto de Kaike"/>
             </div>
 
             <div className={styles.topBlur}/>

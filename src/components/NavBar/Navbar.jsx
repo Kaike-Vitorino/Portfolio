@@ -1,6 +1,10 @@
-import React, { useState, useEffect } from "react";
+import marcaCruzada from "../../Assets/Images/icons/marca-cruzada.png";
+import menuIcon from "../../Assets/Images/icons/menu-icon.png";
+import gojoButton from "../GojoDomain/gojo-button.png";
+import Gojo2 from "../GojoDomain/Gojo2.mp4";
+import { lazy, Suspense, useState, useEffect } from "react";
 import styles from "./NavBar.module.css";
-import GojoDomain from "../GojoDomain/GojoDomain";
+const GojoDomain = lazy(() => import("../GojoDomain/GojoDomain"));
 
 function NavBar() {
   const [showVideo, setShowVideo] = useState(false);
@@ -31,7 +35,7 @@ function NavBar() {
         }}
       >
         <nav className={styles.navbar}>
-          <a className={styles.title} href="/">
+          <a className={styles.title} href={import.meta.env.BASE_URL}>
             Portfólio
           </a>
           <div className={styles.menu}>
@@ -40,8 +44,8 @@ function NavBar() {
               className={styles.menuBtn}
               src={
                 menuOpen
-                  ? require('../../Assets/Images/icons/marca-cruzada.png') // Ícone de "fechar"
-                  : require('../../Assets/Images/icons/menu-icon.png')     // Ícone de "abrir"
+                  ? marcaCruzada // Ícone de "fechar"
+                  : menuIcon     // Ícone de "abrir"
               }
               onClick={() => setMenuOpen(!menuOpen)} // Alterna o estado do menu
               alt="Menu Icon"
@@ -68,7 +72,7 @@ function NavBar() {
               {isLargeScreen && (
                 <li>
                   <img
-                    src={require('../GojoDomain/gojo-button.png')}
+                    src={gojoButton}
                     alt="Abrir Expansão"
                     onClick={handleOpenExpansion}
                     style={{
@@ -101,7 +105,7 @@ function NavBar() {
           }}
         >
           <video
-            src={require('../GojoDomain/Gojo2.mp4')}
+            src={Gojo2}
             autoPlay
             onEnded={() => setShowGojo(true)}
             style={{
@@ -127,7 +131,9 @@ function NavBar() {
             zIndex: 1000,
           }}
         >
-          <GojoDomain />
+          <Suspense fallback={null}>
+            <GojoDomain />
+          </Suspense>
         </div>
       )}
     </>

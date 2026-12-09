@@ -1,5 +1,3 @@
-import React, { useContext } from "react";
-import { CursosContext } from "../../Context/CarrinhoContexto";
 import NavBar from "./Navbar/Navbar";
 
 import styles from "./Curso.module.css"

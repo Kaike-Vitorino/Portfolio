@@ -1,4 +1,4 @@
-import {useContext, useEffect} from "react";
+import {useContext} from "react";
 import {CursosContext} from "../Context/CarrinhoContexto";
 import {Link,} from "react-router-dom"
 // 1. Importando scss - ou a estilização - do Store. 
@@ -6,7 +6,7 @@ import {Link,} from "react-router-dom"
 
 export const Curso = ()=>{
 
-    const {cursos, setData} = useContext(CursosContext);
+    const {cursos} = useContext(CursosContext);
 
     return (
         <>
